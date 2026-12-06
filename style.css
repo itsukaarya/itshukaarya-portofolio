@@ -20,8 +20,8 @@
 }
 
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 var(--body);overflow-x:hidden;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 var(--body);overflow-x:clip;-webkit-text-size-adjust:100%}
 img{max-width:100%;display:block}
 a{color:var(--accent)}
 h1,h2,h3,h4{font-family:var(--head);line-height:1.2;margin:0;letter-spacing:-.01em}
@@ -39,7 +39,7 @@ html[data-lang="en"] .id,html[data-lang="id"] .en{display:none!important}
 .skip:focus{left:8px}
 
 /* navbar (static) */
-.nav{border-bottom:1px solid var(--border);background:var(--bg)}
+.nav{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--border);background:var(--bg);box-shadow:0 1px 0 var(--border)}
 .nav-inner{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .brand{font:700 1.1rem var(--head);color:var(--text);text-decoration:none;letter-spacing:.02em}
 .links{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin-left:12px}
@@ -114,7 +114,13 @@ details p{font-size:.97rem;color:var(--text2)}
 
 @media (max-width:767px){
   .sec{padding:52px 0}.hero{padding:64px 0 52px}.wrap{padding:0 18px}
-  .links{margin-left:0;order:3;width:100%}
+  html{scroll-padding-top:150px}
+  .nav-inner{gap:6px 12px;min-height:0;padding-top:8px;padding-bottom:8px}
+  .nav-inner nav{order:3;flex:0 0 100%;min-width:0}
+  .links{margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px 8px;width:100%}
+  .links li{display:flex}
+  .links a{flex:1;display:flex;align-items:center;justify-content:center;min-height:36px;padding:0 4px;text-align:center;font-size:.82rem;line-height:1.2;border:1px solid var(--border);border-radius:999px;background:none}
+  .links a:hover{border-color:var(--accent)}
   .card{padding:22px}.thumb{margin:-22px -22px 12px}
 }
 @media (prefers-reduced-motion:reduce){
